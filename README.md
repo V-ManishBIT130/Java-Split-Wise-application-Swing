@@ -2,6 +2,20 @@
 
 A desktop application to manage expenses and bills with friends, built with Java, Swing, and MySQL.
 
+## What this project is
+
+This is a **Splitwise-like desktop app** where you can:
+- register/login
+- create groups and add members
+- add expenses and split them
+- view balances and record payments (“settle up”)
+
+## Tech stack
+
+- **Java + Swing** UI
+- **MySQL** database
+- **Maven** build/run (`exec-maven-plugin`)
+
 ## Features
 
 - User registration and login
@@ -13,15 +27,25 @@ A desktop application to manage expenses and bills with friends, built with Java
 
 ## Prerequisites
 
-- Java 8 or higher
-- MySQL 5.7 or higher
-- Maven
+- **Java**: 8+ (works on newer JDKs too)
+- **MySQL**: 5.7+
+- **Maven**: 3.x
+
+## Quickstart (copy/paste)
+
+1. Create the database schema (see **Database Setup** below)
+2. Configure DB credentials using **Option A** (recommended) or **Option B**
+3. Run:
+
+```bash
+mvn clean compile exec:java -Dexec.mainClass="com.splitwise.ui.MainApp"
+```
 
 ## Setup
 
 ### Database Setup
 
-1. Create a MySQL database using the provided SQL script:
+Create a MySQL database + tables (run once).
 
 ```sql
 CREATE DATABASE IF NOT EXISTS splitwise_app
@@ -103,6 +127,22 @@ Set these in your shell (don’t commit them):
 - `SPLITWISE_DB_USER`
 - `SPLITWISE_DB_PASSWORD`
 
+**Windows PowerShell example:**
+
+```powershell
+$env:SPLITWISE_DB_URL = "jdbc:mysql://localhost:3306/splitwise_app?useSSL=false&serverTimezone=UTC"
+$env:SPLITWISE_DB_USER = "root"
+$env:SPLITWISE_DB_PASSWORD = "your_password"
+```
+
+**macOS/Linux example:**
+
+```bash
+export SPLITWISE_DB_URL="jdbc:mysql://localhost:3306/splitwise_app?useSSL=false&serverTimezone=UTC"
+export SPLITWISE_DB_USER="root"
+export SPLITWISE_DB_PASSWORD="your_password"
+```
+
 #### Option B: Local config file
 
 1. Copy `src/main/resources/config.properties.example` to `src/main/resources/config.properties`
@@ -130,6 +170,24 @@ mvn exec:java -Dexec.mainClass="com.splitwise.ui.MainApp"
 4. **Add expenses** from the Expenses tab by selecting a group, entering the expense details, and specifying how to split the cost.
 5. **View balances** and settle up from the Settle Up tab.
 
+## Troubleshooting
+
+- **App opens but login/register fails**
+  - Ensure **MySQL server is running**
+  - Ensure the **`splitwise_app` schema + tables exist** (Database Setup)
+  - Verify credentials (Option A/Option B)
+
+- **`Access denied for user ...`**
+  - Your MySQL username/password is wrong, or the user doesn’t have permission on `splitwise_app`.
+
+- **`Communications link failure` / can’t connect**
+  - MySQL isn’t running, port differs from `3306`, or URL is wrong.
+
+## Security note (important)
+
+- Never commit real credentials.
+- This repo ignores `src/main/resources/config.properties`. Use env vars or create the file locally from `config.properties.example`.
+
 ## Project Structure (Minimal, Report-Ready)
 
 ```
@@ -146,7 +204,8 @@ SplitwiseApp/
 │   │   │   ├── ui/MainApp.java
 │   │   │   └── ui/Panels.java
 │   └── resources/
-│       └── config.properties
+│       ├── config.properties.example
+│       └── config.properties              # local only (ignored by git)
 └── target/ 
 ```
 
