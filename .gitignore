@@ -1,0 +1,25 @@
+# Maven
+target/
+
+# IDEs
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Local configuration (DO NOT COMMIT)
+src/main/resources/config.properties
+
+# Docs / reports (keep private unless you intend to publish)
+*.doc
+*.docx
+

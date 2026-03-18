@@ -1,0 +1,6 @@
+# Database Configuration (example)
+# Copy to config.properties OR set env vars:
+#   SPLITWISE_DB_URL, SPLITWISE_DB_USER, SPLITWISE_DB_PASSWORD
+db.url=jdbc:mysql://localhost:3306/splitwise_app?useSSL=false&serverTimezone=UTC
+db.user=YOUR_MYSQL_USERNAME
+db.password=YOUR_MYSQL_PASSWORD
